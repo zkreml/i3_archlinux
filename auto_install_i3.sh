@@ -19,11 +19,11 @@
 
 echo "Zahajujeme automatickou instalaci..."
 # Krok 3: Klonování repozitáře
-git clone https://git.arch-linux.cz/Archos/Archlinux_I3.git
-REPO_PATH=$(pwd)/Archlinux_I3
+cd "$HOME" && git clone https://git.oscloud.cz/archos/Archlinux_I3.git
+REPO_PATH="$HOME/Archlinux_I3"
 echo "Repositář byl klonován do: $REPO_PATH"
 
-cd ~/Archlinux_I3
+cd "$REPO_PATH"
 
 # Nastavení skriptů jako spustitelných
 chmod +x *.sh

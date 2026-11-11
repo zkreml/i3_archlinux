@@ -15,6 +15,8 @@ cp -r .config/gtk-3.0 $HOME/.config/
 cp -r .config/i3 $HOME/.config/
 cp -r .config/nano $HOME/.config/
 cp -r .config/rofi $HOME/.config/
+[ -d .config/wezterm ] && cp -r .config/wezterm $HOME/.config/
+[ -d .config/nvim ] && cp -r .config/nvim $HOME/.config/
 cp -r .config/xfce4/terminal $HOME/.config/
 
 echo "Konfigurační soubory byly úspěšně přesunuty."

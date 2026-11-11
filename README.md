@@ -16,7 +16,7 @@ Pro stažení a instalaci projektu postupujte podle následujících kroků:
 1. Klonujte repozitář:
 
    ```bash
-   git clone https://git.arch-linux.cz/Archos/Archlinux_I3.git
+   git clone https://git.oscloud.cz/archos/Archlinux_I3.git
     ```
 
 2. Přejděte do adresáře repozitáře:
@@ -101,7 +101,7 @@ Spusťte skript: Spusťte skript z terminálu příkazem
 1. Stáhněte skript do vašeho systému pomocí příkazu:
 
 ```bash
-wget https://git.arch-linux.cz/Archos/Archlinux_I3/raw/branch/main/auto_install_i3.sh
+wget https://git.oscloud.cz/archos/Archlinux_I3/raw/branch/main/auto_install_i3.sh
 ```
 
 2. Nastavte skript jako spustitelný:
@@ -166,7 +166,7 @@ Projekt obsahuje klíčové konfigurační složky v adresáři .config, které 
 
 ## Použití
 
-## Složka <a href="https://git.arch-linux.cz/Archos/Archlinux_I3/src/branch/main/utilities" target="_blank">utilities</a>
+## Složka <a href="https://git.oscloud.cz/archos/Archlinux_I3/src/branch/main/utilities" target="_blank">utilities</a>
 
 Tato složka obsahuje pomocné skripty, které rozšiřují funkcionalitu systému. Zde je přehled skriptů a jejich funkcí:
 
