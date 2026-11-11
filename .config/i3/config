@@ -602,9 +602,9 @@ workspace $ws3 output DisplayPort-3
 workspace $ws4 output HDMI-A-2
 workspace $ws5 output HDMI-A-2
 exec_always --no-startup-id feh --bg-fill /home/archos/Obrázky/kosm.jpg
-focus_follows_mouse no
+focus_follows_mouse yes
 for_window [class="(?i)xfce4-terminal|wezterm|kitty"] move to output DisplayPort-3
-focus_follows_mouse no
+focus_follows_mouse yes
 exec --no-startup-id vorta --daemonize
 exec --no-startup-id dbus-update-activation-environment --systemd DISPLAY XAUTHORITY XDG_CURRENT_DESKTOP=i3
 exec --no-startup-id /usr/lib/xdg-desktop-portal-gtk
