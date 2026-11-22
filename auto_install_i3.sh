@@ -65,6 +65,8 @@ esac
 # Následující kroky skriptu...
 
 
+./install_extra.sh
+
 # Krok 8: Přesun konfiguračních souborů
 ./move_config_files.sh
 

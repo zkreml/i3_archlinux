@@ -11,7 +11,7 @@
 #
 ##################################################################################################################
 
-package_name="autotiling picom ttf-firacode-nerd ttf-jetbrains-mono-nerd ttf-hack-nerd arc-gtk-theme"
+package_name="autotiling picom ttf-firacode-nerd ttf-jetbrains-mono-nerd ttf-hack-nerd"
 
 # Kontrola, zda je git nainstalován
 if ! command -v git &>/dev/null; then

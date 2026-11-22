@@ -1,0 +1,11 @@
+ente-desktop-bin
+ivpn-ui
+timeshift-autosnap
+trezor-suite-bin
+triliumnext-bin
+tutanota-desktop-bin
+vscodium-bin
+xautolock
+yubico-authenticator-bin
+yubikey-manager-qt
+zsh-theme-powerlevel10k-git
