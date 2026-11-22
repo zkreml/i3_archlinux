@@ -601,7 +601,7 @@ workspace $ws2 output DisplayPort-3
 workspace $ws3 output DisplayPort-3
 workspace $ws4 output HDMI-A-2
 workspace $ws5 output HDMI-A-2
-exec_always --no-startup-id feh --bg-fill /home/archos/Obrázky/kosm.jpg
+exec_always --no-startup-id feh --bg-fill /home/archos/Obrázky/joda.jpg
 focus_follows_mouse yes
 for_window [class="(?i)xfce4-terminal|wezterm|kitty"] move to output DisplayPort-3
 focus_follows_mouse yes
