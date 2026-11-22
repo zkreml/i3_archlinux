@@ -20,5 +20,7 @@ cp -r .config/xfce4/. $HOME/.config/xfce4/
 [ -d .config/nvim ] && cp -r .config/nvim $HOME/.config/
 cp -r .config/wezterm $HOME/.config/
 
+mkdir -p $HOME/.config/conky
+cp Conky/*.conf Conky/*.sh $HOME/.config/conky/
 echo "Konfigurační soubory byly úspěšně přesunuty."
 
