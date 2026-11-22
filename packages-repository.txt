@@ -152,3 +152,10 @@ yubikey-manager
 zsh-autosuggestions
 zsh-syntax-highlighting
 flatpak
+pcsclite
+ccid
+libfido2
+gnupg
+openssh
+brightnessctl
+tlp
