@@ -9,3 +9,4 @@ xautolock
 yubico-authenticator-bin
 yubikey-manager-qt
 zsh-theme-powerlevel10k-git
+catppuccin-gtk-theme-mocha
