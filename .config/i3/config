@@ -615,5 +615,3 @@ exec --no-startup-id xss-lock --transfer-sleep-lock -- i3lock -c 000000
 exec --no-startup-id snixembed --fork
 exec --no-startup-id sh -c "sleep 3 && /opt/ivpn/ui/bin/ivpn-ui --hidden"
 exec --no-startup-id sh -c "sleep 3 && conky -c $HOME/.config/conky/archos.conf"
-bindsym XF86MonBrightnessUp exec --no-startup-id brightnessctl set +10%
-bindsym XF86MonBrightnessDown exec --no-startup-id brightnessctl set 10%-
