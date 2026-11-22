@@ -5,6 +5,6 @@ if [ -z "$line" ]; then echo "zatím žádný záznam"; exit; fi
 when=${line%% Backup*}
 case "$line" in
   *successfully*) echo "\${color #7fdc7f}OK\${color}  $when" ;;
-  *warnings*) echo "\${color #ffd27f}Poslední záloha\${color}  $when" ;;
+  *warnings*) echo "\${color #ffd27f}HOTOVO\${color}  $when" ;;
   *) echo "\${color2}CHYBA\${color}  $when" ;;
 esac
