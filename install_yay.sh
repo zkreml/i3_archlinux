@@ -22,7 +22,8 @@ fi
 # Kontrola, zda je nainstalován pomocník pro AUR (např. yay)
 if ! command -v yay &>/dev/null; then
   echo "Instaluji Yay (AUR helper)..."
-  git clone https://aur.archlinux.org/yay.git
+  for i in 1 2 3 4 5; do git clone https://aur.archlinux.org/yay.git && break; echo "Pokus $i selhal, zkouším znovu..."; sleep 5; done
+  [ -d yay ] || { echo "Nelze stáhnout yay z AUR"; exit 1; }
   cd yay
   makepkg -si --noconfirm
   cd ..
