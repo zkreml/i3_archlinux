@@ -22,7 +22,7 @@ i3status
 jq
 lightdm
 lightdm-slick-greeter
-lxappearance-gtk3
+lxappearance
 mpv
 network-manager-applet
 numlockx
@@ -71,7 +71,6 @@ file-roller
 filezilla
 firefox
 firefox-i18n-cs
-firewalld
 flameshot
 fzf
 geany
@@ -159,3 +158,8 @@ gnupg
 openssh
 brightnessctl
 tlp
+base-devel
+zsh
+blueman
+usbguard
+libsecret

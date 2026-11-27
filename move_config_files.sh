@@ -6,13 +6,17 @@
 # Website   :   https://arch-linux.cz
 ##################################################################################################################
 # Získání cesty ke skriptu, předpokládáme, že je spuštěn z hlavního adresáře repozitáře
-cd $HOME/Archlinux_I3  # Přesun do adresáře s repozitářem, kde předpokládáme umístění konfiguračních souborů
+cd "$(dirname "${BASH_SOURCE[0]}")" || exit 1
 
 # Kopírování konfiguračních souborů do příslušných adresářů v domovském adresáři
 echo "Přesouvám konfigurační soubory..."
 cp -r .config/dunst $HOME/.config/
 cp -r .config/gtk-3.0 $HOME/.config/
 cp -r .config/i3 $HOME/.config/
+# notebook (je baterie) -> lišta s baterií a Bluetooth
+if ls /sys/class/power_supply/BAT* >/dev/null 2>&1; then
+  cp .config/i3/i3blocks-laptop.conf "$HOME/.config/i3/i3blocks.conf"
+fi
 cp -r .config/nano $HOME/.config/
 cp -r .config/rofi $HOME/.config/
 mkdir -p $HOME/.config/xfce4

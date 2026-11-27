@@ -33,6 +33,16 @@ git config --global init.defaultBranch master
 git config --global pull.ff only
 git config --global pull.rebase true
 
+echo "Cron, bluetooth, zsh, pacman.conf..."
+sudo systemctl enable --now cronie.service
+sudo systemctl enable --now bluetooth.service
+[ -d "$HOME/.oh-my-zsh" ] || git clone --depth 1 https://github.com/ohmyzsh/ohmyzsh "$HOME/.oh-my-zsh"
+[ "$SHELL" = /usr/bin/zsh ] || sudo chsh -s /usr/bin/zsh "$USER"
+sudo sed -i 's/^#Color/Color/; s/^#VerbosePkgLists/VerbosePkgLists/; s/^#ParallelDownloads.*/ParallelDownloads = 5/' /etc/pacman.conf
+grep -q '^ILoveCandy' /etc/pacman.conf || sudo sed -i '/^Color/a ILoveCandy' /etc/pacman.conf
+install -m 755 utilities/update_notifier.sh "$HOME/update_notifier.sh"
+( crontab -l 2>/dev/null | grep -v update_notifier.sh; echo "58 * * * * $HOME/update_notifier.sh" ) | crontab -
+
 echo "Obnova home (YubiKey musí být zapojený)..."
 bash ./restore_home.sh
 
