@@ -616,3 +616,4 @@ exec --no-startup-id snixembed --fork
 exec --no-startup-id sh -c "sleep 3 && /opt/ivpn/ui/bin/ivpn-ui --hidden"
 exec --no-startup-id sh -c "sleep 3 && conky -c $HOME/.config/conky/archos.conf"
 exec --no-startup-id sh -c "sleep 3 && conky -c $HOME/.config/conky/archos-left.conf"
+exec --no-startup-id sh -c "sleep 5 && nextcloud --background"
