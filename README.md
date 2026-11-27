@@ -6,26 +6,26 @@ Skripty pro rychlou instalaci a konfiguraci prostředí se správcem oken i3 na 
 
 ## Rychlá instalace
 
-Čerstvý Arch (např. přes archinstall), síť, běžný uživatel se sudo. Pro obnovu osobních dat zapoj YubiKey.
+Čerstvý Arch přes archinstall: profil minimal, systemd-boot, NetworkManager, klávesnice cz, balíček navíc `git`, běžný uživatel se sudo (doporučeno btrfs + šifrování LUKS). Pro obnovu osobních dat zapoj YubiKey.
 
     sudo pacman -S --needed git
     git clone https://git.oscloud.cz/archos/Archlinux_I3.git ~/Archlinux_I3
     cd ~/Archlinux_I3
     ./auto_install_i3.sh
 
-Skript běží z naklonovaného repa, nestahuj ho samostatně. Na dotaz, zda smazat repo, odpověz `n`.
+Skript běží z naklonovaného repa, nestahuj ho samostatně. Běží bez dotazů a repo nemaže.
 
 ## Co auto_install_i3.sh dělá
 
 1. `install_packages.sh` – základní balíčky ze `packages-repository.txt`
 2. `pacman_packages.sh` – doplňkové aplikace
 3. `install_yay.sh` / `install_paru.sh` – AUR helper a základní AUR balíčky (autotiling, picom, písma)
-4. `install_extra.sh` – AUR balíčky (`packages-aur.txt`), flatpaky (`flatpaks.txt`), služba `pcscd` pro YubiKey, česká klávesnice, nastavení gitu a obnova home
+4. `install_extra.sh` – AUR balíčky (`packages-aur.txt`), flatpaky (`flatpaks.txt`), služba `pcscd` pro YubiKey, česká klávesnice, nastavení gitu, zapnutí `cronie` a bluetooth, oh-my-zsh a zsh jako výchozí shell, úprava `pacman.conf`, notifikace o aktualizacích (cron) a obnova home
 5. `move_config_files.sh` – zkopíruje `.config` z repa do `~/.config`
 
 ## Notebook
 
-Pokud existuje `/sys/class/power_supply/BAT*`, zapne se `tlp`. Jas displeje ovládá `brightnessctl`. Blok baterie v `i3blocks.conf` je potřeba na notebooku odkomentovat.
+Pokud existuje `/sys/class/power_supply/BAT*`, zapne se `tlp`. Jas displeje ovládá `brightnessctl`. Lišta s baterií a Bluetooth (`i3blocks-laptop.conf`) se na notebooku nasadí automaticky, jinak se použije `i3blocks.conf`. Monitory řeší `i3/scripts/monitors.sh` (PC se dvěma monitory se pozná podle `DisplayPort-3`, jinde `xrandr --auto`).
 
 ## Obnova home (restore_home.sh)
 
@@ -36,6 +36,13 @@ Balíček je zašifrovaný na GPG klíč v YubiKey, takže k rozšifrování je 
 Nový balíček se vytvoří takto (z domovského adresáře):
 
     tar czf - -C ~ .ssh/config .ssh/known_hosts .ssh/id_ed25519_sk_a .ssh/id_ed25519_sk_a.pub .ssh/id_ed25519_sk_b .ssh/id_ed25519_sk_b.pub .zshrc .p10k.zsh .fzf.zsh .config/kitty | gpg --encrypt -r 6305D75BFFC4ED23F3EC407370B32BB2BEAF41C9 -o secrets.tar.gz.gpg
+
+## Ruční kroky pro nový notebook
+
+Nejsou součástí `auto_install_i3.sh`, spouští se ručně po instalaci:
+
+- `./harden_laptop.sh` – zámek obrazovky při vytažení YubiKey, víko = vypnutí, USBGuard (politika se generuje z právě zapojených zařízení)
+- `./luks_fido2.sh /dev/<LUKS partice>` – odemykání disku dvěma YubiKey (viz níže)
 
 ## Odemykání disku YubiKey (po instalaci)
 
