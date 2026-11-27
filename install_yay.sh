@@ -11,6 +11,9 @@
 #
 ##################################################################################################################
 
+# Nestavět debug balíčky (konflikt build-id mezi electron aplikacemi, např. tutanota/ente)
+sudo sed -i 's/ debug / !debug /' /etc/makepkg.conf
+
 package_name="autotiling picom ttf-firacode-nerd ttf-jetbrains-mono-nerd ttf-hack-nerd"
 
 # Kontrola, zda je git nainstalován
