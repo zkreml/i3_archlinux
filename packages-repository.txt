@@ -162,3 +162,4 @@ zsh
 blueman
 usbguard
 libsecret
+polybar
