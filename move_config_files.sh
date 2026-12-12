@@ -13,6 +13,7 @@ echo "Přesouvám konfigurační soubory..."
 cp -r .config/dunst $HOME/.config/
 cp -r .config/gtk-3.0 $HOME/.config/
 cp -r .config/i3 $HOME/.config/
+cp -r .config/polybar $HOME/.config/
 # notebook (je baterie) -> lišta s baterií a Bluetooth
 if ls /sys/class/power_supply/BAT* >/dev/null 2>&1; then
   cp .config/i3/i3blocks-laptop.conf "$HOME/.config/i3/i3blocks.conf"
