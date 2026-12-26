@@ -620,3 +620,4 @@ exec --no-startup-id sh -c "sleep 3 && conky -c $HOME/.config/conky/archos-left.
 bindsym $mod+u [urgent=latest] focus
 exec_always --no-startup-id ~/.config/polybar/launch.sh
 for_window [class="(?i)fastmail"] move to workspace $ws4
+exec --no-startup-id nextcloud --background
